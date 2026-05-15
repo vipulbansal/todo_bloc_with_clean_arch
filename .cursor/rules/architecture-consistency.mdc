@@ -1,0 +1,14 @@
+---
+description: Enforce clean architecture and DI consistency
+alwaysApply: true
+---
+
+# Clean Architecture Consistency
+
+- Keep a feature-first structure (`features/<feature>/data`, `domain`, `presentation`) and shared utilities in `core`.
+- Route all task/business actions through layers: presentation -> BLoC -> usecase -> repository -> datasource.
+- Do not bypass usecases from UI or widgets.
+- Use BLoC events/states for user-driven changes; avoid embedding business logic in widgets.
+- Keep dependency injection consistent with GetIt + Injectable (`@injectable`, `@lazySingleton`) and regenerate config after DI changes.
+- Prefer extending existing abstractions over introducing parallel patterns.
+- Keep naming, file placement, and conventions aligned with existing project structure.
